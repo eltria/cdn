@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  python-app:
+    build: .
+    container_name: python-3.12.7-container
+    volumes:
+      - .:/app
+      - /app/__pycache__
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONPATH=/app
+    command: python --version
+    stdin_open: true
+    tty: true
