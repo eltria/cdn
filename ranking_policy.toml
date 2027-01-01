@@ -1,0 +1,59 @@
+# Koto 琴语 — Candidate Decision, Recall & RSI Policy (Single Source of Truth)
+# Loaded in order: hot-updated files/policy/ranking_policy.toml -> bundled asset -> compiled default.
+schema = "koto-decision-policy-v1"
+policy_version = "2027.01.01-r2"
+
+[score]
+word_cost = [0.0, 21.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0]
+fuzzy = 0.7
+correction = 3.0
+abbreviation = 2.5
+final_initial = 0.5
+incomplete = 3.0
+vowel_prefix = 2.5
+vowel_boundary = 1.9
+user_boost_base = 1.8
+user_boost_per_log = 1.0
+user_boost_max = 4.8
+
+[rerank]
+lex_weight_empty = 0.70
+lex_weight_context = 0.17
+end_weight = 0.35
+end_logp_floor = -3.0
+incomplete_stage2_weight = 1.0
+context_overrule_margin = 1.5
+ambiguity_margin = 6.0
+asr_homophone_margin = 4.5
+asr_hotword_margin = 2.0
+predict_weight = 0.35
+top_k = 8
+beam_width = 16
+entries_per_node = 6
+max_whole_cands_qwerty = 4
+t9_top_k = 10
+t9_beam_width = 24
+t9_entries_per_node = 8
+max_whole_cands_t9 = 6
+t9_seg_diversity_min = 3
+max_tree_tokens = 112
+
+[anti_jump]
+freeze_after_ms = 320
+late_swap_margin = 2.2
+default_mode_b_slot = "index1"
+
+[learning]
+quick_del_window_ms = 5000
+retype_corr_window_ms = 8000
+regret_demote_base = 2.8
+regret_half_life_ticks = 200
+confusion_pair_bonus = 2.8
+
+[completion]
+conservative_min_first_prob = 0.14
+conservative_min_avg_logp = -1.90
+balanced_min_first_prob = 0.10
+balanced_min_avg_logp = -2.20
+aggressive_min_first_prob = 0.06
+aggressive_min_avg_logp = -2.50

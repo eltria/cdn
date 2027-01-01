@@ -1,0 +1,6 @@
+# Auto-harvested & validated RSI hotwords / OOV entries built into zh.dict.bin
+# and hot-loaded directly via cloud RSI manifest (`rsi-live`).
+# Managed by `koto-rsi patch-dict` (verified Han phrases, 2..10 chars).
+# Format: word <TAB> space-separated-toneless-pinyin <TAB> weight
+小蚕蛹	xiao can yong	3000
+孙千	sun qian	3000
