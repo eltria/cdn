@@ -1,0 +1,25 @@
+# Update manifest of the Koto 琴语 app, written by tools/publish_update.py. Upload this directory as it is.
+format = 1
+published = "2027-01-02T06:23:44Z"
+
+[[file]]
+kind = "policy"
+name = "ranking_policy.toml"
+title = "候选决策策略"
+version = "2027.01.01-r2"
+size = 1337
+sha256 = "5b9b0510dc3bae37d2e3b44b564a57f8109b70587dba617effeea881ce844367"
+url = "ranking_policy.toml"
+gzip = false
+note = "RSI 候选召回与重排策略（免重装热更新）"
+
+[[file]]
+kind = "hotwords"
+name = "rsi_hotwords.tsv"
+title = "RSI 云端热词表"
+version = "2027-01-02 (2)"
+size = 330
+sha256 = "fe07283253215e8ae4a2aba520fc0f563e9ca7aba237c5f77e9a1ec9a3bac24d"
+url = "rsi_hotwords.tsv"
+gzip = false
+note = "云端外环增量热词补丁（2 条，免重装立即生效）"
